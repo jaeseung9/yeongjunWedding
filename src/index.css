@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Noto+Serif+KR:wght@200;300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-serif: 'Noto Serif KR', serif;
+  --font-display: 'Italiana', serif;
+  /* 영어 타이틀용 우아한 폰트 */
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* Trendy Muted Palette */
+  --color-ivory: #F9F8F6;
+  /* 더 깨끗한 아이보리 */
+  --color-warm-gray: #999088;
+  --color-deep-brown: #2C2622;
+  /* 거의 블랙에 가까운 브라운 */
+  --color-gold: #B89E78;
+  /* 채도 낮춘 고급 골드 */
+  --color-gold-light: #E6DCCA;
+  --color-blush: #F5EFEB;
+  --color-charcoal: #333333;
+  --color-cream: #FFFCF8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ededed;
+  /* 배경은 어둡게 처리하고 앱 컨테이너만 밝게 */
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* App Container Shadow */
+#root>div>div {
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet {
+  background-color: var(--color-deep-brown) !important;
+  opacity: 0.2 !important;
+  width: 6px !important;
+  height: 6px !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  background-color: var(--color-deep-brown) !important;
+  width: 20px !important;
+  border-radius: 4px !important;
+}
+
+/* Lightbox overrides */
+.yarl__container {
+  background-color: rgba(20, 20, 20, 0.98) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(44, 38, 34, 0.95);
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 300;
+  z-index: 9999;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: toastFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1), toastFadeOut 0.4s ease 2.7s forwards;
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Accordion animation */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-content.open {
+  max-height: 500px;
+}
